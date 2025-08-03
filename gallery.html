@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>作品集 - YIYANG TSAO</title>
+    <!-- 主样式表 -->
+    <link href="assets/css/style.css" rel="stylesheet">
+    <!-- 主题样式 -->
+    <link href="assets/css/dark-mode.css" rel="stylesheet">
+    <!-- Lightbox2 CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css" rel="stylesheet">
+    <link rel="icon" href="favicon.ico">
+</head>
+<body>
+    <script src="assets/js/main.js" defer></script>
+    <!-- 导航栏 -->
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo">YIYANG TSAO</a>
+            <div class="nav-links">
+                <a href="index.html" data-translate="home">首页</a>
+                <a href="gallery.html" data-translate="gallery">作品集</a>
+                <a href="about.html" data-translate="about">关于</a>
+                <a href="contact.html" data-translate="contact">联系</a>
+                <button id="themeToggle">🌙</button>
+                <button id="langToggle">EN</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <main class="gallery-main">
+        <h1 class="gallery-title" data-translate="gallery">作品集</h1>
+        
+        <div class="portfolio-grid">
+            <!-- Hong Kong -->
+            <div class="portfolio-card">
+                <img src="assets/images/thumbnails/hk/hk (1).webp" alt="Hong Kong" class="portfolio-img">
+                <div class="portfolio-content">
+                    <time class="portfolio-date">2025</time>
+                    <h3 class="portfolio-name" data-translate="hk-gallery-title">Hong Kong</h3>
+                    <p class="portfolio-desc" data-translate="hk-gallery-desc">记录香港的城市风貌与人文景观。</p>
+                    <a href="hk-gallery.html" class="portfolio-btn" data-translate="view-more">查看更多</a>
+                </div>
+            </div>
+
+            <!-- Japan -->
+            <div class="portfolio-card">
+                <img src="assets/images/thumbnails/jp/jp (1).webp" alt="Japan" class="portfolio-img">
+                <div class="portfolio-content">
+                    <time class="portfolio-date">2025</time>
+                    <h3 class="portfolio-name" data-translate="jp-gallery-title">Japan</h3>
+                    <p class="portfolio-desc" data-translate="jp-gallery-desc">展现日本的传统文化与现代风情。</p>
+                    <a href="jp-gallery.html" class="portfolio-btn" data-translate="view-more">查看更多</a>
+                </div>
+            </div>
+
+            <!-- Xinjiang -->
+            <div class="portfolio-card">
+                <img src="assets/images/thumbnails/xj/xj (1).webp" alt="Xinjiang" class="portfolio-img">
+                <div class="portfolio-content">
+                    <time class="portfolio-date">2025</time>
+                    <h3 class="portfolio-name" data-translate="xj-gallery-title">Xinjiang</h3>
+                    <p class="portfolio-desc" data-translate="xj-gallery-desc">记录新疆壮丽的自然风光与多元文化。</p>
+                    <a href="xj-gallery.html" class="portfolio-btn" data-translate="view-more">查看更多</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <div>
+            <p data-translate="footer-text">© 2025 YIYANG TSAO. 保留所有权利.</p>
+        </div>
+    </footer>
+
+    <!-- jQuery (Lightbox2依赖) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <!-- Lightbox2 JS - 更新到2.11.4版本 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+    <script>
+      // 确保jQuery和Lightbox完全加载
+      window.addEventListener('load', function() {
+        if (typeof jQuery === 'undefined' || typeof lightbox === 'undefined') {
+          console.error('jQuery或Lightbox未正确加载');
+        }
+      });
+    </script>
+</body>
+</html>

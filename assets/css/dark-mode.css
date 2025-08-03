@@ -1,0 +1,45 @@
+/* 浅色主题默认样式 */
+:root {
+  --bg-color: linear-gradient(60deg, #fff0fe,#f0fcff,#fafafa,#fffeeb);
+  --text-color: #1a1a1a;
+  --nav-bg: #ffffff;
+  --nav-text: #4b5563;
+  --nav-hover: #1f2937;
+  --footer-bg: #f3f4f6;
+  --footer-text: #4b5563;
+}
+
+/* 深色主题样式 */
+.dark {
+  --bg-color: linear-gradient(89deg, #000000, #0d1521, #070e18);
+  --text-color: #f8fafc;
+  --nav-bg: #0f172a;
+  --nav-text: #e2e8f0;
+  --nav-hover: #ffffff;
+  --footer-bg: #0f172a;
+  --footer-text: #e2e8f0;
+}
+
+/* 应用主题变量 */
+body {
+  background: var(--bg-color);
+  color: var(--text-color);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+nav {
+  background-color: var(--nav-bg);
+}
+
+nav a {
+  color: var(--nav-text);
+}
+
+nav a:hover {
+  color: var(--nav-hover);
+}
+
+footer {
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+}

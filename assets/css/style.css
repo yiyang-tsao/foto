@@ -1,0 +1,707 @@
+/* 基础样式 */
+body {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: #fff;
+  transition: all 0.3s ease;
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.3s ease;
+}
+
+/* 深色主题 */
+body.dark {
+  background-color: #1a1a1a;
+  color: #f0f0f0;
+}
+
+/* 导航栏 */
+.contact-page nav {
+  background-color: transparent;
+  box-shadow: none;
+  position: absolute;
+  width: 100%;
+}
+
+.contact-page nav .logo,
+.contact-page nav .nav-links a {
+  color: white;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+.contact-page.dark nav .logo,
+.contact-page.dark nav .nav-links a {
+  color: white;
+}
+
+/* 默认导航栏样式 */
+nav {
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+body.dark nav {
+  background-color: #2d2d2d;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #333;
+  text-decoration: none;
+}
+
+.dark .logo {
+  color: #fff;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  color: #555;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  padding: 0.5rem;
+}
+
+.dark .nav-links a {
+  color: #ccc;
+}
+
+.nav-links a:hover {
+  color: #000;
+}
+
+.dark .nav-links a:hover {
+  color: #fff;
+}
+
+#themeToggle, #langToggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0.5rem;
+  color: #555;
+  transition: color 0.3s ease;
+}
+
+.dark #themeToggle,
+.dark #langToggle {
+  color: #ccc;
+}
+
+.dark #themeToggle:hover,
+.dark #langToggle:hover {
+  color: #fff;
+}
+
+/* 主要内容 */
+main {
+  padding: 0rem 0;
+}
+
+/* 关于页面样式 */
+.hero {
+  height: 400px;
+  background-image: url('../images/banner/banner.webp');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 首页全屏hero样式 */
+.fullscreen-hero {
+  height: 100vh;
+  background: url('../images/banner/banner.webp') no-repeat center center;
+  background-size: cover;
+  background-attachment: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  position: relative;
+  margin-top: -70px; /* 补偿导航栏高度 */
+  box-sizing: border-box;
+}
+
+.fullscreen-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+}
+
+/* 向下滚动按钮 */
+.scroll-down-btn {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  border: 2px solid white;
+  border-radius: 50%;
+  text-decoration: none;
+  opacity: 0.7;
+  transition: all 0.3s ease;
+  z-index: 2;
+  animation: bounce 2s infinite;
+}
+
+.scroll-down-btn:hover {
+  opacity: 1;
+  transform: translateX(-50%) scale(1.1);
+}
+
+.scroll-down-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  40% {
+    transform: translateX(-50%) translateY(-10px);
+  }
+  60% {
+    transform: translateX(-50%) translateY(-5px);
+  }
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 1.5s ease forwards;
+  animation-delay: 0.5s;
+  transform: translateY(20px);
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.3);
+}
+
+.dark .hero::before {
+  background-color: rgba(0,0,0,0.5);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  color: white;
+  text-align: center;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+  padding: 0 2rem;
+}
+
+.hero-content h1 {
+  color: #ffffff;
+  font-size: 2.5rem;
+  text-align: center;
+}
+
+.dark .hero-content h1 {
+  color: #fff;
+}
+
+.about-container {
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 2rem;
+    padding: 0 2rem;
+}
+
+.about-content {
+    flex: 2;
+}
+
+.about-sidebar {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.about-sidebar img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 3px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+@media (max-width: 768px) {
+    .about-container {
+        flex-direction: column;
+    }
+    
+    .about-sidebar {
+        order: -1;
+        margin-bottom: 2rem;
+    }
+}
+
+.about-content h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: #333;
+}
+
+.dark .about-content h2 {
+  color: #fff;
+}
+
+.bio-text h3 {
+  font-size: 1.5rem;
+  margin: 1.5rem 0 1rem;
+  color: #333;
+}
+
+.dark .bio-text h3 {
+  color: #fff;
+}
+
+.bio-text p {
+  margin-bottom: 4rem;
+  line-height: 1.6;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.bio-text ul {
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+}
+
+.bio-text li {
+  margin-bottom: 0.5rem;
+}
+
+/* 页脚 */
+footer {
+  background-color: #f5f5f5;
+  padding: 1rem 0;
+  text-align: center;
+}
+
+footer p {
+  text-align: center;
+}
+
+.dark footer {
+  background-color: #090e1a;
+  color: #ccc;
+}
+
+/* 图片网格 - 4列瀑布流布局 */
+section.gallery-section .gallery-grid {
+  column-count: 4 !important;
+  column-gap: 25px;
+  margin: 2rem 0;
+  width: 100%;
+}
+
+.gallery-item {
+  break-inside: avoid;
+  margin-bottom: 25px;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  transition: transform 0.3s ease, opacity 0.5s ease;
+  display: block;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* Lightbox2 覆盖样式 */
+#lightbox .lb-data .lb-close {
+  display: block !important;
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>') no-repeat center center;
+  width: 40px;
+  height: 40px;
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+
+#lightbox .lb-data .lb-close:hover {
+  opacity: 1;
+}
+
+.lb-nav a.lb-prev,
+.lb-nav a.lb-next {
+  position: absolute !important;  /* 确保按钮是绝对定位 */
+  opacity: 0.2 !important;
+  width: 50% !important;
+  height: 100px;
+  background-size: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lb-nav a.lb-prev:hover,
+.lb-nav a.lb-next:hover {
+  opacity: 1 !important;
+}
+
+.lb-nav a.lb-prev {
+  left: 20px;
+}
+
+.lb-nav a.lb-next {
+  right: 20px;
+}
+
+.lb-image {
+  border: none !important;
+}
+
+.lb-caption {
+  display: none !important;
+}
+
+/* 将关闭按钮移到右上角 */
+.lb-closeContainer {
+  position: absolute !important; /* 使按钮容器绝对定位 */
+  top: 0px !important;   /* 距离顶部 15px */
+  right: 15px !important; /* 距离右侧 15px */
+  z-index: 10;            /* 确保按钮位于图片上层 */
+}
+
+/* 响应式调整 */
+@media (max-width: 1200px) {
+  section.gallery-section .gallery-grid {
+    column-count: 3 !important;
+  }
+}
+
+@media (max-width: 768px) {
+  section.gallery-section .gallery-grid {
+    column-count: 2 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  section.gallery-section .gallery-grid {
+    column-count: 1 !important;
+  }
+}
+
+/* 主要内容样式 */
+.main-content {
+  width: 95%;
+  margin: 0 auto;
+}
+
+/* 作品集网格布局 */
+.gallery-main {
+  width: 90%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.gallery-title {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 2rem;
+  color: #333;
+  text-align: center;
+}
+
+.dark .gallery-title {
+  color: #fff;
+}
+
+/* 上一版本gallery布局，使用grid-template-columns 创建严格的二维网格 */
+/* .portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 88px;
+  margin-bottom: 3rem;
+}
+
+.portfolio-card {
+  background: #ffffff00;
+  border-radius: 0px;
+  overflow: hidden;
+  transition: background 0.3s ease;
+} */
+
+/* 新版本gallery布局，使用column-count 元素按垂直方向流动填充 */
+.portfolio-grid {
+  column-count: 2;
+  column-gap: 88px; /* 保持与之前相同的间距 */
+  width: 100%;
+}
+.portfolio-card {
+  break-inside: avoid; /* 防止卡片被分割到两列 */
+  margin-bottom: 20px; /* 替代原来的gap效果 */
+}
+
+.dark .portfolio-card {
+  background: #2d2d2d00;
+}
+
+.portfolio-img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+.portfolio-content {
+  padding: 1rem;
+  text-align: center;
+}
+
+.portfolio-date {
+  display: block;
+  font-family: sans-serif, Arial, Helvetica;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 0.8rem;
+}
+
+.dark .portfolio-date {
+  color: #ccc;
+}
+
+.portfolio-name {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: 0 0;
+  color: #333;
+}
+
+.dark .portfolio-name {
+  color: #fff;
+}
+
+.portfolio-desc {
+  color: #666;
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.dark .portfolio-desc {
+  color: #ccc;
+}
+
+.portfolio-btn {
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  background: linear-gradient(90deg,#1cc9a6, #00d3be, #1cc9a6);
+  color: #fff;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.dark .portfolio-btn {
+  background: linear-gradient(100deg, #16a085, #1abc9c, #1abc9c);
+}
+
+.portfolio-btn:hover {
+  opacity: 0.8;
+  transform: translateY(-2px);
+}
+
+.dark .portfolio-btn:hover {
+  opacity: 0.8;
+  transform: translateY(-2px);
+}
+
+/* 分页样式 */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+#prev-page, #next-page {
+  padding: 0.5rem 1rem;
+  background: linear-gradient(90deg,#1cc9a6, #00d3be, #1cc9a6);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+#prev-page:disabled, #next-page:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#prev-page:hover:not(:disabled), 
+#next-page:hover:not(:disabled) {
+  opacity: 0.8;
+}
+
+#page-info {
+  font-size: 1rem;
+  color: #333;
+}
+
+.dark #page-info {
+  color: #fff;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery-row a {
+    flex: 1 1 100%;
+  }
+}
+
+/* 联系页面样式 */
+.contact-bg {
+  background-image: url('../images/contactbg/backgroundimg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: -1;
+  color: white;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+}
+
+.contact-info {
+  position: relative;
+  z-index: 1;
+  padding-top: 0px;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.profile-image {
+  width: 300px;
+  height: 300px;
+  border-radius: 38.2%;
+  object-fit: cover;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  transition: transform 0.5s ease;
+}
+
+.profile-image:hover {
+  transform: scale(1.05);
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+  text-align: left;
+  color: white;
+}
+
+.contact-line {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 1.5rem 0;
+  font-size: 1.2rem;
+  gap: 1rem;
+}
+
+.contact-icon {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.5));
+  color: inherit;
+}

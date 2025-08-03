@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xin Jiang 作品集 | YIYANG TSAO</title>
+    <link href="assets/css/style.css" rel="stylesheet">
+    <link href="assets/css/dark-mode.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css" rel="stylesheet">
+    <link rel="icon" href="favicon.ico">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo">YIYANG TSAO</a>
+            <div class="nav-links">
+                <a href="index.html" data-translate="home">首页</a>
+                <a href="gallery.html" data-translate="gallery">作品集</a>
+                <a href="about.html" data-translate="about">关于</a>
+                <a href="contact.html" data-translate="contact">联系</a>
+                <button id="themeToggle">🌙</button>
+                <button id="langToggle">EN</button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="gallery-section main-content">
+            <h1 data-translate="xj-gallery-title">Xin Jiang 作品集</h1>
+            <div class="gallery-grid" id="xj-gallery"></div>
+            <div class="pagination">
+                <button id="prev-page" disabled data-translate="prev-page">上一页</button>
+                <span id="page-info">1/2</span>
+                <button id="next-page" data-translate="next-page">下一页</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div>
+            <p data-translate="footer-text">© 2025 YIYANG TSAO. 保留所有权利.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+    <script>
+      // 确保jQuery和Lightbox完全加载
+      window.addEventListener('load', function() {
+        if (typeof jQuery === 'undefined' || typeof lightbox === 'undefined') {
+          console.error('jQuery或Lightbox未正确加载');
+        }
+      });
+      
+      document.addEventListener('DOMContentLoaded', function() {
+            const gallery = document.getElementById('xj-gallery');
+            const prevBtn = document.getElementById('prev-page');
+            const nextBtn = document.getElementById('next-page');
+            const pageInfo = document.getElementById('page-info');
+            const langToggle = document.getElementById('langToggle');
+            
+            const perPage = 8;
+            const totalImages = 15;
+            const totalPages = Math.ceil(totalImages / perPage);
+            let currentPage = getSavedPage(totalPages);
+
+            function loadImages(page) {
+                gallery.innerHTML = '';
+                const start = (page - 1) * perPage;
+                const end = Math.min(start + perPage, totalImages);
+                
+                for (let i = start; i < end; i++) {
+                    const num = i + 1;
+                    const item = document.createElement('div');
+                    item.className = 'gallery-item';
+                    
+                    const link = document.createElement('a');
+                    link.href = `assets/images/original/xj/xj (${num}).JPG`;
+                    link.setAttribute('data-lightbox', 'xj-gallery');
+                    link.setAttribute('data-title', `Hong Kong ${num}`);
+                    
+                    const img = document.createElement('img');
+                    img.src = `assets/images/thumbnails/xj/xj (${num}).webp`;
+                    img.alt = `Hong Kong ${num}`;
+                    img.loading = 'lazy';
+                    
+                    link.appendChild(img);
+                    item.appendChild(link);
+                    gallery.appendChild(item);
+                }
+
+                pageInfo.textContent = `${page}/${totalPages}`;
+                prevBtn.disabled = page <= 1;
+                nextBtn.disabled = page >= totalPages;
+            }
+
+            if (langToggle) {
+                // 为语言切换按钮添加点击事件监听器
+                // console.log('gallery listener registered');  // 调试信息
+                langToggle.addEventListener('click', function() {
+                    /**
+                     * 1. 保存当前页码到localStorage
+                     * - 将currentPage存入'galleryPage'键
+                     * - 确保页面刷新后能恢复当前页码
+                     */
+                    const galleryType = getGalleryType();
+                    localStorage.setItem(`galleryPage_${galleryType}`, currentPage);
+                });
+            }
+
+            prevBtn.addEventListener('click', () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    loadImages(currentPage);
+                }
+            });
+
+            nextBtn.addEventListener('click', () => {
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    loadImages(currentPage);
+                }
+            });
+
+            loadImages(currentPage);
+        });
+    </script>
+</body>
+</html>
